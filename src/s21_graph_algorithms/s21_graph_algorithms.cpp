@@ -25,7 +25,7 @@ std::vector<int> GraphAlgorithms::DepthFirstSearch(Graph &graph,
     int vertex = stack.top();
     stack.pop();
 
-    result.push_back(vertex);
+    result.push_back(vertex + 1);
 
     for (int neighbor = 0; neighbor < graph.GetSize(); neighbor++) {
       if (graph.GetWeight(vertex, neighbor) != 0 && !visited[neighbor]) {
@@ -54,7 +54,7 @@ std::vector<int> GraphAlgorithms::BreadthFirstSearch(Graph &graph,
     int vertex = queue.front();
     queue.pop();
 
-    result.push_back(vertex);
+    result.push_back(vertex + 1);
 
     for (int neighbor = 0; neighbor < graph.GetSize(); neighbor++) {
       if (graph.GetWeight(vertex, neighbor) != 0 && !visited[neighbor]) {
@@ -69,11 +69,12 @@ std::vector<int> GraphAlgorithms::BreadthFirstSearch(Graph &graph,
 int GraphAlgorithms::GetShortestPathBetweenVertices(Graph &graph, int vertex1,
                                                     int vertex2) {
   int size = graph.GetSize();
-  vertex1 += 1;
-  vertex2 += 1;
+
   if (vertex1 < 1 || vertex1 > size || vertex2 < 1 || vertex2 > size) {
     throw std::out_of_range("Invalid vertex");
   }
+  vertex1--;
+  vertex2--;
 
   std::vector<int> dist(size, INT32_MAX);
   dist[vertex1] = 0;
